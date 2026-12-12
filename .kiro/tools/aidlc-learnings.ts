@@ -125,7 +125,6 @@ import {
   isoTimestamp,
   intentsDir,
   auditBlockField,
-  LEARNINGS_CORRECTION_CHOICES,
   LEARNINGS_NOTE_QUESTION_KIND,
   learningsCorrectionQuestion,
   learningsCorrectionText,
@@ -156,6 +155,8 @@ import {
   writeFileAtomic,
   harnessDir,
 } from "./aidlc-lib.ts";
+import { homeLocation, learningsCorrectionChoices, unitBuildOf } from "./aidlc-unit-teams.ts";
+import { leadsPlanWrite, planWriteNote } from "./aidlc-unit.ts";
 import { constructionCheckpointKind, resolveConstructionCheckpoint } from "./aidlc-construction-checkpoints.ts";
 import { LEARNED_DATE_SOURCE, learnedDate } from "./aidlc-learned-date.ts";
 import { TESTING_HEADING } from "./aidlc-testing-posture.ts";
@@ -593,7 +594,7 @@ function handleSurface(args: string[], projectDir: string): void {
     questions: candidates.map((c) => ({
       question: learningsCorrectionQuestion(c.correction),
       multi_select: false,
-      options: [...LEARNINGS_CORRECTION_CHOICES],
+      options: learningsCorrectionChoices(stateContent),
       question_kind: LEARNINGS_NOTE_QUESTION_KIND,
     })),
   };
@@ -1178,21 +1179,28 @@ function handlePersist(args: string[], projectDir: string): void {
       };
     }, pinnedIntent, pinnedSpace);
   } catch (e) {
-    // Lock-acquire failure (or any in-lock throw) — name the lock path +
-    // manual remedy so a hard-killed predecessor's orphaned lock is
-    // recoverable by hand (plan §0.19b).
-    const msg = errorMessage(e);
-    if (/Failed to acquire audit lock/.test(msg)) {
-      fail(
-        `${msg}. The audit lock dir may be orphaned by a hard-killed run; ` +
-          `remove it manually (look under the system temp dir for the aidlc audit lock) and retry.`,
-        1
-      );
-    }
-    fail(`persist failed: ${msg}`, 1);
+    // A dead holder's lock is reclaimed on acquire, so a lock that held out
+    // belongs to a live command; nothing here says to remove it.
+    fail(`persist failed: ${errorMessage(e)}`, 1);
   }
 
+  // At a lead's project teams build for, a learning kept for the project or
+  // the team goes on the shared plan's rules, where a team's take reads them.
+  // One that does not go is said once, with the share that carries it.
+  let planNote: ReturnType<typeof planWriteNote> = null;
+  if (lockResult.rule_learned > 0) {
+    const state = readStateFile(projectDir, pinnedIntent, pinnedSpace);
+    if (homeLocation(state) !== null && unitBuildOf(state) === null) {
+      const what = "the practice you chose";
+      try {
+        planNote = planWriteNote(projectDir, leadsPlanWrite(projectDir, { what: "practices changed", take: { rules: true } }), what);
+      } catch (e) {
+        planNote = planWriteNote(projectDir, { kind: "refused", words: errorMessage(e), byRule: false }, what);
+      }
+    }
+  }
   const notes: string[] = [];
+  if (planNote !== null) notes.push(planNote.line);
   if (lockResult.bound_stages.length > 0) {
     const uniq = [...new Set(lockResult.bound_stages)];
     notes.push(
@@ -1205,6 +1213,9 @@ function handlePersist(args: string[], projectDir: string): void {
       rule_learned: lockResult.rule_learned,
       sensor_proposed: lockResult.sensor_proposed,
       notes,
+      ...(planNote === null ? {} : planNote.ask === undefined
+        ? { again: planNote.again }
+        : { ask_type: "lead-plan-change", choices: planNote.ask.choices, after_answer: planNote.again }),
     })
   );
 }

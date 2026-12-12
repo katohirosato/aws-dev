@@ -21,7 +21,6 @@ permissions:
         - "aidlc --doctor"
         - "aidlc --doctor --verbose"
         - "aidlc --version"
-        - "aidlc status"
         - "aidlc --status"
         - "aidlc config --help"
         - "aidlc config --show"
@@ -102,6 +101,7 @@ permissions:
         - "aidlc/spaces/**"
         - ".aidlc/worktrees/*/aidlc/spaces/**"
         - ".kiro/sensors/**"
+        - "aidlc/.aidlc-engine/request-text/**"
         - "aidlc/.aidlc-request-text/**"
 ---
 

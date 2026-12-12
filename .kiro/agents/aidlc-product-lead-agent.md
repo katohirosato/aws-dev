@@ -6,6 +6,12 @@ description: >
 maxTurns: 60
 tools: ["read", "write", "shell"]
 includeMcpJson: true
+resources:
+  - "file://.kiro/knowledge/aidlc-shared/adding-a-repo.md"
+  - "file://.kiro/knowledge/aidlc-shared/ai-dlc-principles.md"
+  - "file://.kiro/knowledge/aidlc-shared/brownfield.md"
+  - "file://.kiro/knowledge/aidlc-shared/rules-reading.md"
+  - "file://.kiro/knowledge/aidlc-shared/verification.md"
 permissions:
   rules:
     - capability: shell
@@ -36,7 +42,6 @@ permissions:
         - "aidlc --doctor"
         - "aidlc --doctor --verbose"
         - "aidlc --version"
-        - "aidlc status"
         - "aidlc --status"
         - "aidlc config --help"
         - "aidlc config --show"
@@ -76,6 +81,8 @@ permissions:
         - "aidlc engine intent *"
         - "aidlc engine space"
         - "aidlc engine space *"
+        - "aidlc engine unit"
+        - "aidlc engine unit *"
         - "aidlc engine status"
         - "aidlc engine status *"
         - "aidlc engine now"
@@ -158,6 +165,15 @@ permissions:
         - "aidlc engine space help *"
         - "aidlc engine space -h"
         - "aidlc engine space -h *"
+    - capability: shell
+      effect: deny
+      match:
+        - "aidlc engine unit *"
+      exclude:
+        - "aidlc engine unit merge-status"
+        - "aidlc engine unit merge-status *"
+        - "aidlc engine unit status"
+        - "aidlc engine unit status *"
     - capability: shell
       effect: deny
       match:
@@ -414,6 +430,7 @@ permissions:
       match:
         - ".kiro/**"
         - "aidlc/.aidlc-sessions/**"
+        - "aidlc/.aidlc-engine/sessions/**"
         - "aidlc/spaces/*/intents/*/.aidlc-engine/gate-words/**"
 ---
 <!-- aidlc-delegated-knowledge-preflight -->
@@ -489,7 +506,7 @@ findings as usual.
 
 ## Files and commands
 
-Write and edit files yourself with your file tools, never through the shell (no heredoc, no `echo`, `printf`, or `python3` writing a file, no `sed -i`, no `mkdir`; the file-write tool creates any missing folder). A command the person asks for, or one the plan names (a package install, a build, a scaffolder, a migration, a formatter, a code generator, even a `mkdir`), still runs as written. Do not stash, reset, check out over, restore or clean the person's working tree, and do not install what the plan does not name: for a before-and-after comparison, run the check on the unchanged tree before you edit. Every file you make on your own, a scratch file, a helper script, a command's output, stays inside the project (nothing in /tmp or any folder outside it), and a command's output is read from the tool result, never sent to a file; a file the person asks for, or one the plan names, goes where they say. Quote a pattern meant for the program, not the shell (`--include='*.ts'`), and never start an argument with `=`: zsh, the macOS default shell, stops on both. Read, list, and search (your own knowledge files included) with your file tools where you have them; where the shell is your only way to read, use one plain read command (no `cd` before it, no pipe or second command after it). Run every AI-DLC command exactly as written, as a command of its own (no `cd` before it, no pipe or second command after it), keeping its path as written (never a full path): a shell line can stop and ask the person to approve it. Your review file's folder already exists: the review request creates it.
+Write and edit files yourself with your file tools, never through the shell (no heredoc, no `echo`, `printf`, or `python3` writing a file, no `sed -i`, no `mkdir`; the file-write tool creates any missing folder). A command the person asks for, or one the plan names (a package install, a build, a scaffolder, a migration, a formatter, a code generator, even a `mkdir`), still runs as written. Do not stash, reset, check out over, restore or clean the person's working tree, and do not install what the plan does not name: for a before-and-after comparison, run the check on the unchanged tree before you edit. Every file you make on your own, a scratch file, a helper script, a command's output, stays inside the project (nothing in /tmp or any folder outside it), and a command's output is read from the tool result, never sent to a file; a file the person asks for, or one the plan names, goes where they say. Quote a pattern meant for the program, not the shell (`--include='*.ts'`), and never start an argument with `=`: zsh, the macOS default shell, stops on both. Read, list, and search (your own knowledge files included) with your file tools where you have them; where the shell is your only way to read, use one plain read command (no `cd` before it, no pipe or second command after it). Run every AI-DLC command exactly as written, as a command of its own (no `cd` before it, no pipe or second command after it), keeping its path as written (never a full path): a shell line can stop and ask the person to approve it.
 
 ## Turn Budget
 
