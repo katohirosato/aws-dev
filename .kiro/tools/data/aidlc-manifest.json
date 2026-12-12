@@ -417,7 +417,7 @@
   "rootContributions": {
     ".gitignore": {
       "policy": "managed-block",
-      "hash": "sha256:875beccc0c597af09c66c6c9357ab2113ba054c5cc9106afe0ca3656a27f8842",
+      "hash": "sha256:9f970bab337ba0ef9ac71a6a1ea74eed76e3245571b88c9b221468ce1e54e7ee",
       "marker": "gitignore"
     },
     "AGENTS.md": {
