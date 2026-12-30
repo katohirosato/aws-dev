@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Remove template files
         run: |
@@ -25,7 +25,6 @@ jobs:
             ".github/workflows/init.yaml"
             "devcontainer-template.json"
             "history.sh"
-            "startup.sh"
             "cdk-elements/*"
           )
           for f in "${files[@]}"; do

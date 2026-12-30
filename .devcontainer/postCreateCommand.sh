@@ -1,17 +1,15 @@
 #!/bin/bash
-npm install --global @devcontainers/cli;
-npm install --global aws-cdk;
-pip install boto3[crt];
-uv python install 3.10;
-curl -fsSL https://cli.kiro.dev/install | bash;
-npm install -g @openai/codex
+set -euo pipefail
 
+npm install --global @devcontainers/cli aws-cdk @openai/codex
+uv python install 3.14
+uv pip install --system 'boto3[crt]' || pip install 'boto3[crt]'
 
-mkdir -p ~/.kiro/skills
-mkdir -p ~/.claude/skills
-mkdir -p ~/.agents/skills
-mkdir -p ~/.codex
+curl -fsSL https://cli.kiro.dev/install | bash
 
-aws configure agent-toolkit --yes --region us-east-1;
+mkdir -p ~/.kiro/skills ~/.claude/skills ~/.agents/skills ~/.codex
 
-curl -fsSL https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh | sh;
+# agent-toolkit は ~/.kiro などの存在でエージェントを検出するため、mkdir の後に実行する
+aws configure agent-toolkit --yes --region us-east-1
+
+curl -fsSL https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh | sh

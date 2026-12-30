@@ -8,16 +8,13 @@ devcontainer templates apply \
     ".github/workflows/template.yaml",
     ".devcontainer/config",
     ".devcontainer/.env",
+    ".devcontainer/gitconfig",
     ".devcontainer/devcontainer-lock.json",
     "devcontainer-template.json",
     "history.sh",
-    "startup.sh",
     "README.md",
     "cdk-elements/*"
   ]';
 
-aidlc config --harness kiro;
+aidlc config --harness kiro --mcp defaults;
 aidlc config --harness claude --mcp defaults;
-
-git config --global user.name katohirosato
-git config --global user.email hirosato654@gmail.com
