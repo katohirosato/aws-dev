@@ -13,3 +13,4 @@ mkdir -p ~/.kiro/skills ~/.claude/skills ~/.agents/skills ~/.codex
 aws configure agent-toolkit --yes --region us-east-1
 
 curl -fsSL https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh | sh
+sudo ln -sf "$HOME/.local/bin/aidlc" /usr/local/bin/aidlc

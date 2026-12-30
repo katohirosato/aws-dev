@@ -33,9 +33,6 @@
         }
     },
     "containerEnv": {"AWS_CONFIG_FILE": "${containerWorkspaceFolder}/.devcontainer/config"},
-    "remoteEnv": {
-        "PATH": "${containerEnv:HOME}/.venv/bin:${containerEnv:HOME}/.local/bin:${containerEnv:PATH}"
-    },
     "postCreateCommand": ".devcontainer/postCreateCommand.sh",
     "postStartCommand": ".devcontainer/postStartCommand.sh",
     "postAttachCommand": "aws sso login --use-device-code || true"
