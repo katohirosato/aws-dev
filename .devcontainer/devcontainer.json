@@ -3,7 +3,7 @@
     "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
     "runArgs": ["--env-file", ".devcontainer/.env"],
     "features": {
-        "ghcr.io/devcontainers/features/node:1": {"version": "lts"},
+        "ghcr.io/devcontainers/features/node:2.1.2": {"version": "lts"},
         "ghcr.io/devcontainers/features/aws-cli:1.2.0": {},
         "ghcr.io/devcontainers/features/git-lfs:1.2.6": {},
         "ghcr.io/devcontainers/features/github-cli:1.1.3": {},
