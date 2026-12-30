@@ -1,8 +1,9 @@
 {
     "name": "AWS Development",
-    "image": "mcr.microsoft.com/devcontainers/universal:6-linux",
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
     "runArgs": ["--env-file", ".devcontainer/.env"],
     "features": {
+        "ghcr.io/devcontainers/features/node:1": {"version": "lts"},
         "ghcr.io/devcontainers/features/aws-cli:1.2.0": {},
         "ghcr.io/devcontainers/features/git-lfs:1.2.6": {},
         "ghcr.io/devcontainers/features/github-cli:1.1.3": {},
@@ -16,15 +17,14 @@
             "extensions": [
                 "github.copilot-chat",
                 "github.vscode-pull-request-github",
-                "github.codespaces",
                 "github.vscode-github-actions",
-                "github.remotehub",
                 "AmazonWebServices.aws-toolkit-vscode",
                 "kiro.kiro-for-vscode",
                 "anthropic.claude-code",
                 "openai.chatgpt",
                 "kddejong.vscode-cfn-lint",
                 "ms-python.python",
+                "redhat.vscode-yaml",
                 "ms-vscode.live-server",
                 "hediet.vscode-drawio",
                 "yzhang.markdown-all-in-one",
@@ -34,9 +34,9 @@
     },
     "containerEnv": {"AWS_CONFIG_FILE": "${containerWorkspaceFolder}/.devcontainer/config"},
     "remoteEnv": {
-        "PATH": "${containerEnv:HOME}/.local/bin:${containerEnv:PATH}"
+        "PATH": "${containerEnv:HOME}/.venv/bin:${containerEnv:HOME}/.local/bin:${containerEnv:PATH}"
     },
     "postCreateCommand": ".devcontainer/postCreateCommand.sh",
     "postStartCommand": ".devcontainer/postStartCommand.sh",
-    "postAttachCommand": "aws sso login"
+    "postAttachCommand": "aws sso login --use-device-code || true"
 }

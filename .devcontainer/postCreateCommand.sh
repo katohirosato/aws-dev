@@ -1,9 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 
-npm install --global @devcontainers/cli aws-cdk @openai/codex
-uv python install 3.14
-uv pip install --system 'boto3[crt]' || pip install 'boto3[crt]'
+npm install --global @devcontainers/cli aws-cdk typescript @openai/codex
+uv venv ~/.venv --python 3.14
+uv pip install --python ~/.venv/bin/python 'boto3[crt]'
 
 curl -fsSL https://cli.kiro.dev/install | bash
 

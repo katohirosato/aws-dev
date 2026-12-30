@@ -3,7 +3,7 @@
   "frameworkVersion": "2.12.0",
   "distribution": "kiro-ide",
   "harnessDir": ".kiro",
-  "mcpMode": "none",
+  "mcpMode": "defaults",
   "files": {
     ".kiro/agents/aidlc-aidlc.md": "sha256:d9c5e7f646674db75ae0b04ce334bbce821a76903290f3901224f939abba02c1",
     ".kiro/agents/aidlc-architect-agent.md": "sha256:ec69b3474b9ba356e763222dcecd83b07620019cbcfd537238e058ab7b6c1e4e",

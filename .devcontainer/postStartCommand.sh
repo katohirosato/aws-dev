@@ -8,7 +8,6 @@ devcontainer templates apply \
     ".github/workflows/template.yaml",
     ".devcontainer/config",
     ".devcontainer/.env",
-    ".devcontainer/gitconfig",
     ".devcontainer/devcontainer-lock.json",
     "devcontainer-template.json",
     "history.sh",
