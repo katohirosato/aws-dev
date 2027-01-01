@@ -29,7 +29,10 @@
                 "hediet.vscode-drawio",
                 "yzhang.markdown-all-in-one",
                 "davidanson.vscode-markdownlint"
-            ]
+            ],
+            "settings": {
+                "git.repositoryScanMaxDepth": 2
+            }
         }
     },
     "containerEnv": {"AWS_CONFIG_FILE": "${containerWorkspaceFolder}/.devcontainer/config"},
