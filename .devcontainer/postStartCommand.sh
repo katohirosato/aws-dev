@@ -15,5 +15,5 @@ devcontainer templates apply \
     "cdk-elements/*"
   ]';
 
-aidlc config --harness kiro --mcp defaults;
+aidlc config --harness kiro;
 aidlc config --harness claude --mcp defaults;

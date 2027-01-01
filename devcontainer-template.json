@@ -3,9 +3,9 @@
   "version": "0.0.143",
   "name": "Dev Container Template for AWS Development",
   "description": "Dev Container Template for AWS Development",
-  "documentationURL": "https://github.com/katohirosato/aws-aws/",
+  "documentationURL": "https://github.com/katohirosato/aws-dev/",
   "publisher": "katohirosato",
-  "licenseURL": "https://github.com/katohirosato/aws-aws/",
+  "licenseURL": "https://github.com/katohirosato/aws-dev/",
   "keywords": [
     "AWS"
   ]

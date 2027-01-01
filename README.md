@@ -1,3 +1,3 @@
-# AWS Development Template
+# AWS Dev Container
 
-AWS 開発のためのテンプレートです。
+AWS 開発のためのユビキタスな環境
